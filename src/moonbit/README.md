@@ -14,12 +14,12 @@ This feature is not affiliated with the MoonBit team.
 }
 ```
 
-Pin an exact upstream version, or follow the nightly toolchain:
+Pin an exact release or release candidate, including its build hash.
 
 ```jsonc
 "features": {
     "ghcr.io/gaato/devcontainer-features/moonbit:1": {
-        "version": "0.10.14+7d59c7ec9"
+        "version": "1.0.0-rc2+ca74ebe6d"
     }
 }
 ```
@@ -28,7 +28,7 @@ Pin an exact upstream version, or follow the nightly toolchain:
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `version` | string | `latest` | `latest`, `nightly`, or an exact upstream version such as `0.10.14+7d59c7ec9` |
+| `version` | string | `latest` | `latest`, `nightly`, or an exact upstream version such as `1.0.0-rc2+ca74ebe6d` |
 | `installNativeDeps` | boolean | `true` | Install gcc and libc headers for the native backend |
 
 ## Notes

@@ -29,8 +29,10 @@ fi
 case "$VERSION" in
     latest | nightly) ;;
     *)
-        printf '%s\n' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+\+[0-9a-f]+$' \
-            || die "invalid version '$VERSION'; use latest, nightly, or an exact version such as 0.10.14+7d59c7ec9"
+        # grep matches individual lines, so reject embedded newlines too.
+        case "$VERSION" in *[!0-9a-frc.+-]*) die "invalid version '$VERSION'" ;; esac
+        printf '%s\n' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-rc[1-9][0-9]*)?\+[0-9a-f]+$' \
+            || die "invalid version '$VERSION'; use latest, nightly, or an exact version such as 1.0.0-rc2+ca74ebe6d"
         ;;
 esac
 

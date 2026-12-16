@@ -52,6 +52,14 @@
             }
         }
     },
+    "release_candidate": {
+        "image": "debian:trixie",
+        "features": {
+            "moonbit": {
+                "version": "1.0.0-rc2+ca74ebe6d"
+            }
+        }
+    },
     "no_native_deps": {
         "image": "debian:trixie",
         "features": {
